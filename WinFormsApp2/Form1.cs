@@ -336,6 +336,11 @@ namespace WinFormsApp2
                 txtQuestionCount.SelectAll();
                 return;
             }
+            if (String.IsNullOrWhiteSpace(txtUsername.Text))
+            {
+                ShowFeedback("Username is required", Color.Red);
+                return;
+            }
             // if all inputs are valid start the quiz
             questionCount = requested;
             CurrentQuestion = 0;
@@ -360,6 +365,18 @@ namespace WinFormsApp2
         private void lblQuestion_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnLeaderboard_Click(object sender, EventArgs e)
+        {
+            // show leaderboard form
+            var frmLeaderboard = new frmLeaderboard();
+            frmLeaderboard.Show();
         }
     }
 }
