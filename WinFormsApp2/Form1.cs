@@ -147,6 +147,22 @@ namespace WinFormsApp2
             string grade = GetGrade(percent);
 
             lblQuestion.Text = $"Score: {correct}/{questionCount} ({percent}%) - Grade: {grade}";
+
+            //save attempts
+            string attemptsDate = DateTime.Now.ToString("yy-MM-dd");
+            string attemptLine = $"{txtUsername.Text.Trim()},{correct},{attemptsDate}";
+
+            try
+            {
+                System.IO.File.AppendAllText("attempts.txt", attemptLine + Environment.NewLine);
+            }
+            catch (Exception ex) when (ex is System.IO.IOException || ex is System.UnauthorizedAccessException)
+            {
+                ShowFeedback($"Error saving attempt: {ex.Message}", Color.Red);
+                return;
+            }
+
+            ShowAttemptHistory();
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -286,6 +302,15 @@ namespace WinFormsApp2
 
         }
 
+        /// <summary>
+        /// open the attempt-history form
+        /// </summary>
+        private void ShowAttemptHistory()
+        {
+            var history = new frmAttemptHistory();
+            history.Show();
+        }
+
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
 
@@ -377,6 +402,11 @@ namespace WinFormsApp2
             // show leaderboard form
             var frmLeaderboard = new frmLeaderboard();
             frmLeaderboard.Show();
+        }
+
+        private void btnAttemptHistory_Click(object sender, EventArgs e)
+        {
+            ShowAttemptHistory();
         }
     }
 }

@@ -43,6 +43,7 @@
             lblUsername = new Label();
             txtUsername = new TextBox();
             btnLeaderboard = new Button();
+            btnAttemptHistory = new Button();
             SuspendLayout();
             // 
             // btnSubmit
@@ -187,11 +188,22 @@
             btnLeaderboard.UseVisualStyleBackColor = true;
             btnLeaderboard.Click += btnLeaderboard_Click;
             // 
+            // btnAttemptHistory
+            // 
+            btnAttemptHistory.Location = new Point(358, 383);
+            btnAttemptHistory.Name = "btnAttemptHistory";
+            btnAttemptHistory.Size = new Size(124, 29);
+            btnAttemptHistory.TabIndex = 16;
+            btnAttemptHistory.Text = "Attempt History";
+            btnAttemptHistory.UseVisualStyleBackColor = true;
+            btnAttemptHistory.Click += btnAttemptHistory_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnAttemptHistory);
             Controls.Add(btnLeaderboard);
             Controls.Add(txtUsername);
             Controls.Add(lblUsername);
@@ -231,5 +243,6 @@
         private Label lblUsername;
         private TextBox txtUsername;
         private Button btnLeaderboard;
+        private Button btnAttemptHistory;
     }
 }

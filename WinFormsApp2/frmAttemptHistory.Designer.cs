@@ -40,23 +40,25 @@
             lvwAttempts.Columns.AddRange(new ColumnHeader[] { columnHeader1, columnHeader2, columnHeader3 });
             lvwAttempts.Location = new Point(270, 12);
             lvwAttempts.Name = "lvwAttempts";
-            lvwAttempts.Size = new Size(226, 347);
+            lvwAttempts.Size = new Size(343, 347);
             lvwAttempts.TabIndex = 0;
             lvwAttempts.UseCompatibleStateImageBehavior = false;
             lvwAttempts.View = View.Details;
             // 
-            // columnHeader Usernam
+            // columnHeader1
             // 
             columnHeader1.Text = "Username";
             columnHeader1.Width = 100;
             // 
-            // columnHeader2 Score
+            // columnHeader2
             // 
             columnHeader2.Text = "Score";
+            columnHeader2.Width = 100;
             // 
-            // columnHeader3 Date
+            // columnHeader3
             // 
             columnHeader3.Text = "Date";
+            columnHeader3.Width = 180;
             // 
             // btnClose
             // 
