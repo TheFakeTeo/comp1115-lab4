@@ -3,7 +3,17 @@ namespace WinFormsApp2
     public partial class Form1 : Form
     {
         // Array of questions and answers
-        string[,] questions = new string[6, 2];
+        //string[,] questions = new string[6, 2];
+
+        // create quiz as array of questions - initialize to empty
+        Question[] quiz = new Question[] {
+            new Question("What is 5 times 3?", "15"),
+            new Question("What's the largest planet?", "Jupiter"),
+            new Question("The first pokemon in the Kanto dex?", "Bulbasaur"),
+            new Question("What year was Godzilla created?", "1954"),
+            new Question("What is the best selling video game console of all time?", "PlayStation 2"),
+
+        };
 
         // track current question
         int CurrentQuestion = 0;
@@ -23,7 +33,7 @@ namespace WinFormsApp2
             InitializeComponent();
 
             // call new LoadQuestions() method to populate quiz data
-            LoadQuestions();
+            //LoadQuestions();
 
             ShowSetupState();
         }
@@ -35,21 +45,23 @@ namespace WinFormsApp2
         private void LoadQuestions()
         {
             // populate array
-            questions[0, 0] = "What's 1 + 1?";
-            questions[0, 1] = "2";
-            questions[1, 0] = "What colour is the sky?";
-            questions[1, 1] = "Blue";
-            questions[2, 0] = "Which came first, the chicken or the egg?";
-            questions[2, 1] = "Chicken";
-            questions[3, 0] = "What is the largest planet in our solar system?";
-            questions[3, 1] = "Jupiter";
-            questions[4, 0] = "What is the biggest animal in the world?";
-            questions[4, 1] = "Blue Whale";
-            questions[5, 0] = "When was the first iPhone released?";
-            questions[5, 1] = "2007";
+            //Question question = new Question();
+            //question.Prompt = "What's 1 + 1?";
+            //questions[0, 0] = "What's 1 + 1?";
+            //questions[0, 1] = "2";
+            //questions[1, 0] = "What colour is the sky?";
+            //questions[1, 1] = "Blue";
+            //questions[2, 0] = "Which came first, the chicken or the egg?";
+            //questions[2, 1] = "Chicken";
+            //questions[3, 0] = "What is the largest planet in our solar system?";
+            //questions[3, 1] = "Jupiter";
+            //questions[4, 0] = "What is the biggest animal in the world?";
+            //questions[4, 1] = "Blue Whale";
+            //questions[5, 0] = "When was the first iPhone released?";
+            //questions[5, 1] = "2007";
 
             // show 1st question on question label
-            lblQuestion.Text = questions[0, 0];
+            lblQuestion.Text = quiz[0].Prompt;
         }
 
         /// <summary>
@@ -60,7 +72,14 @@ namespace WinFormsApp2
         private void ShowFeedback(string text, Color colour)
         {
             lblMessage.Text = text;
-            lblMessage.ForeColor = colour;
+            if (darkMode && colour == Color.Black)
+            {
+                lblMessage.ForeColor = Color.White;
+            }
+            else
+            {
+                lblMessage.ForeColor = colour;
+            }
 
         }
 
@@ -85,7 +104,7 @@ namespace WinFormsApp2
             btnSubmit.Enabled = false;
 
             lblQuestion.Text = "Choose how many questions youd like to answer , the click start!";
-            ShowFeedback($"Enter a whole number from 1 to {questions.GetLength(0)}", Color.Black);
+            ShowFeedback($"Enter a whole number from 1 to {quiz.GetLength(0)}", Color.Black);
             txtQuestionCount.Focus();
         }
 
@@ -148,9 +167,11 @@ namespace WinFormsApp2
 
             lblQuestion.Text = $"Score: {correct}/{questionCount} ({percent}%) - Grade: {grade}";
 
+            // create a new Attempt object to represent this attempt
+            Attempt attempt = new Attempt (txtUsername.Text.Trim(), correct, DateTime.Now);
+
             //save attempts
-            string attemptsDate = DateTime.Now.ToString("yy-MM-dd");
-            string attemptLine = $"{txtUsername.Text.Trim()},{correct},{attemptsDate}";
+            string attemptLine = $"{attempt.Username},{attempt.Score},{attempt.CompletedAt:yyyy-MM-dd}";
 
             try
             {
@@ -162,6 +183,8 @@ namespace WinFormsApp2
                 return;
             }
 
+            // popup using the object's summary
+            MessageBox.Show(attempt.GetSummary(), "Quiz is finished!!! Wohoo!");
             ShowAttemptHistory();
         }
 
@@ -174,7 +197,7 @@ namespace WinFormsApp2
 
                 // Message.Box show ("You clicked me");
                 // if user has entered correct answer in the textbox
-                if (txtAnswer.Text == questions[CurrentQuestion, 1])
+                if (quiz[CurrentQuestion].CheckAnswer(txtAnswer.Text) == true)
                 {
                     ShowFeedback("Correct", Color.Green);
 
@@ -194,7 +217,7 @@ namespace WinFormsApp2
                 if (CurrentQuestion < questionCount)
                 {
                     // move to the next question
-                    lblQuestion.Text = questions[CurrentQuestion, 0];
+                    lblQuestion.Text = quiz[CurrentQuestion].Prompt;
                 }
                 else
                 {
@@ -338,7 +361,7 @@ namespace WinFormsApp2
 
         private void btnQuestions_Click_1(object sender, EventArgs e)
         {
-            int maxQuestions = questions.GetLength(0);
+            int maxQuestions = quiz.GetLength(0);
             //TryParse returns false for blanks, text, decimals, or numbers that are too big
             if (int.TryParse(txtQuestionCount.Text, out int requested) == false)
             {
@@ -354,7 +377,7 @@ namespace WinFormsApp2
                 txtQuestionCount.SelectAll();
                 return;
             }
-            if (requested > questions.GetLength(0))
+            if (requested > quiz.GetLength(0))
             {
                 ShowFeedback($"Not that many questions, theres only {maxQuestions}", Color.Red);
                 txtQuestionCount.Focus();
@@ -372,7 +395,7 @@ namespace WinFormsApp2
             correct = 0;
 
             ShowFeedback("", Color.Black);
-            lblQuestion.Text = questions[0, 0];
+            lblQuestion.Text = quiz[0].Prompt;
 
             //lock the setup stuff while unlocking the quiz stuff
             ShowFeedback($"You gotta at least answer 1 question..", Color.Red);

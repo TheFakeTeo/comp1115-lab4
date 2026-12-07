@@ -53,6 +53,7 @@
             lvwLeaderboard.TabIndex = 1;
             lvwLeaderboard.UseCompatibleStateImageBehavior = false;
             lvwLeaderboard.View = View.Details;
+            lvwLeaderboard.SelectedIndexChanged += lvwLeaderboard_SelectedIndexChanged;
             // 
             // Username
             // 

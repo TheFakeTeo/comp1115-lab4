@@ -69,5 +69,10 @@ namespace WinFormsApp2
             }
 
         }
+
+        private void lvwLeaderboard_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
